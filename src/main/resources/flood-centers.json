@@ -1,27 +1,27 @@
 
 {
   "Kuala Selangor District": [
-    "Sekolah Kebangsaan (SK) Parit Mahang",
-    "Sekolah Kebangsaan (SK) Dato' Maharaja Lela",
-    "Sekolah Rendah Agama (SRA) Bukit Kuching",
-    "Bukit Kuching Tengah Community Hall (Balai Raya Bukit Kuching Tengah)",
-    "Kafa Integrasi Hidayah Bukit Cherakah",
-    "Sekolah Agama Batu 8 Ijok",
-    "SK Jaya Setia"
+    {"name":"Sekolah Kebangsaan (SK) Parit Mahang","capacity": 200, "occupied": 100},
+    {"name":"Sekolah Kebangsaan (SK) Dato' Maharaja Lela","capacity": 170, "occupied": 120},
+    {"name":"Sekolah Rendah Agama (SRA) Bukit Kuching","capacity": 100, "occupied": 100},
+    {"name":"Bukit Kuching Tengah Community Hall (Balai Raya Bukit Kuching Tengah)","capacity": 750, "occupied": 380},
+    {"name":"Kafa Integrasi Hidayah Bukit Cherakah","capacity": 400, "occupied": 200},
+    {"name":"Sekolah Agama Batu 8 Ijok","capacity": 150, "occupied": 50},
+    {"name":"SK Jaya Setia","capacity": 270, "occupied": 170}
   ],
 
   "Shah Alam / Petaling District": [
-    "SK Merbau Sempak",
-    "Dewan Seri Pagi, Kampung Paya Jaras",
-    "Dewan Siantan, Kampung Melayu Subang",
-    "Dewan Kenanga, Petaling District and Land Office, Section U5"
+    {"name":"SK Merbau Sempak","capacity": 300, "occupied": 220},
+    {"name":"Dewan Seri Pagi, Kampung Paya Jaras","capacity": 500, "occupied": 500},
+    {"name":"Dewan Siantan, Kampung Melayu Subang","capacity": 650, "occupied": 400},
+    {"name":"Dewan Kenanga, Petaling District and Land Office, Section U5","capacity": 300, "occupied": 180}
   ],
 
   "Klang District": [
-    "Dewan Masjid Al-Taqwa, Bukit Kapar"
+    {"name":"Dewan Masjid Al-Taqwa, Bukit Kapar","capacity": 700, "occupied": 230}
   ],
 
   "Gombak District": [
-    "Balai Raya Kampung Kenanga"
+    {"name":"Balai Raya Kampung Kenanga","capacity": 500, "occupied": 490}
   ]
 }

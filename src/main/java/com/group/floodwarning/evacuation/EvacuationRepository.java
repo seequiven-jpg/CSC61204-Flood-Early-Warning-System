@@ -1,4 +1,4 @@
-package com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example;
+package com.group.floodwarning.evacuation;
 
 import java.util.List;
 
@@ -7,3 +7,4 @@ public interface EvacuationRepository {
 
     List<String> getAllDistricts();
 }
+
