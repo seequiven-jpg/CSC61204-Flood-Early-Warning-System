@@ -1,4 +1,5 @@
 package com.group.floodwarning.evacuation;
+//main class (which is just to test to see if it functions)
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
