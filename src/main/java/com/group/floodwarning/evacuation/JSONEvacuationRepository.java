@@ -1,4 +1,4 @@
-package com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example;
+package com.group.floodwarning.evacuation;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,33 +10,29 @@ import java.util.List;
 import java.util.Map;
 
 public class JSONEvacuationRepository implements EvacuationRepository {
-    private final Map<String, List<String>> districtData;
 
-    public JSONEvacuationRepository() {
+    private final Map<String,List<EvacuationCenter>> districtData;
+    public JSONEvacuationRepository(){
         ObjectMapper mapper = new ObjectMapper();
 
         try(InputStream file = getClass().getResourceAsStream("/flood-centers.json")){
             if(file == null){
-                throw new IllegalArgumentException("File not found");
+                throw new IllegalArgumentException("Flood-centers file not found");
             }
-            districtData = mapper.readValue(file, new TypeReference<Map<String, List<String>>>() {});
+            districtData = mapper.readValue(file, new TypeReference<Map<String, List<EvacuationCenter>>>() {});
         }
-        catch (IOException e) {
-            throw new IllegalArgumentException("File not found", e);
+        catch(IOException e){
+            throw new IllegalArgumentException("Unable to read file", e);
         }
     }
     @Override
-    public List<EvacuationCenter> getCentersByDistrict(String district) {
-        List<EvacuationCenter> centers = new ArrayList<>();
-        for (Map.Entry<String, List<String>> entry : districtData.entrySet()) {
+    public List<EvacuationCenter> getCentersByDistrict(String district){
+        for(Map.Entry<String, List<EvacuationCenter>> entry : districtData.entrySet()){
             if(entry.getKey().equalsIgnoreCase(district.trim())){
-                for(String name :  entry.getValue()){
-                    centers.add(new EvacuationCenter(name));
-                }
-                break;
+                return entry.getValue();
             }
         }
-        return centers;
+        return new ArrayList<>();
     }
     @Override
     public List<String> getAllDistricts() {

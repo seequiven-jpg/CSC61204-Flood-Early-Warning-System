@@ -1,13 +1,16 @@
-package com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example;
+package com.group.floodwarning.evacuation;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
+import javafx.application.Application;
 
 public class ShowEvacuationCenters {
+
     public static void main(String[] args) {
-        EvacuationRepository repository = new JSONEvacuationRepository();
-
-        EvacuationService service = new EvacuationService(repository);
-
-        EvacuationController controller = new EvacuationController(service);
-
-        controller.start();
+        Application.launch(EvacuationApp.class, args);
     }
 }
