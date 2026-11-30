@@ -31,6 +31,5 @@ replay_pid*
 target/
 
 # Local account data
-/data/users.txt
 /data/users.txt.lock
 /data/users-*.tmp
