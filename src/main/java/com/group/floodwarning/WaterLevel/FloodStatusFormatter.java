@@ -1,4 +1,4 @@
-package water;
+package com.group.floodwarning.WaterLevel;
 
 import java.time.DateTimeException;
 import java.time.Duration;

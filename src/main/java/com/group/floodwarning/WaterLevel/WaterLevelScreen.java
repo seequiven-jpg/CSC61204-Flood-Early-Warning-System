@@ -1,4 +1,4 @@
-package water;
+package com.group.floodwarning.WaterLevel;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
