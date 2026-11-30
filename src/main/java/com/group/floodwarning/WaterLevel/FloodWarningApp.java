@@ -1,4 +1,4 @@
-package water;
+package com.group.floodwarning.WaterLevel;
 
 /** Starts the flood water-level screen. */
 public final class FloodWarningApp {
