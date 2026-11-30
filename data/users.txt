@@ -1,0 +1,4 @@
+bagas pratama|bagas@gmail.com|RESIDENT|pbkdf2-sha256$600000$IoQWDh2GdEAu+xA7lf2p6w==$SLNzfAK1LEPNVkVSy7Oy2Z/xOwR9+OgQb4EkgjEsW/c=
+admin|admin@gmail.com|ADMIN|pbkdf2-sha256$600000$gVIcv1UV/Q/klXSznPHClQ==$F48mJKPZMt9paFDcAGSp5kZ1QFPsBN2+GbYltiVQU6M=
+bagasv2|bagaszz@gmail.com|RESIDENT|pbkdf2-sha256$600000$dqxz2m0gqYddzHNE6ci/GQ==$F0GDLxS8PZCShiPGUgENWR+TnN3V/H8qrrKsuY/+qns=
+putu|putu@gmail.com|RESIDENT|pbkdf2-sha256$600000$8zdz9dmPiKEyHU7mSivcrg==$R8C63xBcOO/ujr7rz6Modj/duoA2cPewbGvwq1zyjNg=
