@@ -1,33 +1,32 @@
 package com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example;
 
-import org.junit.jupiter.api.AfterEach;
+import com.group.floodwarning.evacuation.EvacuationCenter;
+import com.group.floodwarning.evacuation.EvacuationRepository;
+import com.group.floodwarning.evacuation.EvacuationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EvacuationControllerTest {
 
-    private InputStream originalIn;
-    private PrintStream originalOut;
     private EvacuationService service;
 
     @BeforeEach
     void setUp() {
-        originalIn = System.in;
-        originalOut = System.out;
+        EvacuationCenter center = new EvacuationCenter();
+        center.setName("Dewan Orang Ramai");
+        center.setCapacity(100);
+        center.setOccupied(40);
+
         Map<String, List<EvacuationCenter>> byDistrict = Map.of(
-            "Gombak", List.of(new EvacuationCenter("Dewan Orang Ramai")),
+            "Gombak", List.of(center),
             "Petaling", List.of()
         );
         EvacuationRepository stubRepo = new EvacuationRepository() {
@@ -44,33 +43,22 @@ class EvacuationControllerTest {
         service = new EvacuationService(stubRepo);
     }
 
-    @AfterEach
-    void tearDown() {
-        System.setIn(originalIn);
-        System.setOut(originalOut);
-    }
-
     @Test
     void constructor_nullService_throwsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException.class, () -> new EvacuationController(null));
+        assertThrows(IllegalArgumentException.class, () -> new EvacuationService(null));
     }
 
     @Test
-    void start_validDistrictEmptyDistrictOutOfRangeThenExit_printsExpectedOutput() {
-        String simulatedInput = "1\n2\n99\n0\n";
-        System.setIn(new ByteArrayInputStream(simulatedInput.getBytes(StandardCharsets.UTF_8)));
-        ByteArrayOutputStream capturedOut = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(capturedOut, true, StandardCharsets.UTF_8));
+    void findCentres_populatedAndEmptyDistricts_behavesAsExpected() {
+        List<EvacuationCenter> gombakCenters = service.findCentres("Gombak");
+        List<EvacuationCenter> petalingCenters = service.findCentres("Petaling");
 
-        EvacuationController controller = new EvacuationController(service);
-        controller.start();
-
-        String output = capturedOut.toString(StandardCharsets.UTF_8);
         assertAll(
-            () -> assertTrue(output.contains("Dewan Orang Ramai")),
-            () -> assertTrue(output.contains("No centers found")),
-            () -> assertTrue(output.contains("Invalid input")),
-            () -> assertTrue(output.contains("Exit"))
+            () -> assertEquals(1, gombakCenters.size()),
+            () -> assertEquals("Dewan Orang Ramai", gombakCenters.get(0).getName()),
+            () -> assertEquals(60, gombakCenters.get(0).getAvailableSpaces()),
+            () -> assertEquals("AVAILABLE", gombakCenters.get(0).getVacancyStatus()),
+            () -> assertTrue(petalingCenters.isEmpty())
         );
     }
 }

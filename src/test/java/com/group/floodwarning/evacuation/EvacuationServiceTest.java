@@ -1,9 +1,5 @@
 package com.group.floodwarning.evacuation;
 
-import com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example.EvacuationCenter;
-import com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example.EvacuationRepository;
-import com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example.EvacuationService;
-import com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example.JSONEvacuationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -34,7 +30,13 @@ class EvacuationServiceTest {
             @Override
             public List<EvacuationCenter> getCentersByDistrict(String district) {
                 List<String> names = data.getOrDefault(district.trim(), List.of());
-                return names.stream().map(EvacuationCenter::new).toList();
+                return names.stream().map(name -> {
+                    EvacuationCenter center = new EvacuationCenter();
+                    center.setName(name);
+                    center.setCapacity(100);
+                    center.setOccupied(20);
+                    return center;
+                }).toList();
             }
 
             @Override
