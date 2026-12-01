@@ -11,7 +11,7 @@
       <Pane prefHeight="400.0" prefWidth="173.0" style="-fx-background-color: #89CFF0;">
 
          <children>
-            <Button fx:id="button1" layoutX="24.0" layoutY="90.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="126.0" text="Notification" />
+            <Button fx:id="button1" layoutX="24.0" layoutY="90.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="126.0" text="Notification" onAction="#openNotifications" />
 
             <Button fx:id="button2" layoutX="24.0" layoutY="122.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="126.0" text="Flood Level" />
 
