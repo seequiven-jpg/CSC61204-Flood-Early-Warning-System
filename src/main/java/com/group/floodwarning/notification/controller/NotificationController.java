@@ -1,4 +1,4 @@
-package com.group.floodwarning.notification.Controller;
+package com.group.floodwarning.notification.controller;
 
 import com.group.floodwarning.evacuation.EvacuationRepository;
 import com.group.floodwarning.evacuation.JSONEvacuationRepository;
