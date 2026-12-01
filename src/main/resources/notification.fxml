@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group.floodwarning.notification.controller.NotificationController">
+    <children>
+        <Pane prefHeight="400.0" prefWidth="173.0" style="-fx-background-color: #89CFF0;">
+            <children>
+                <Button layoutX="24.0" layoutY="90.0" prefWidth="126.0" text="Evac Centers" onAction="#openEvacuationCenters" />
+                <Button layoutX="24.0" layoutY="122.0" prefWidth="126.0" text="Notification" disable="true" />
+            </children>
+        </Pane>
+        <VBox layoutX="190.0" layoutY="14.0" prefWidth="395.0" spacing="8.0">
+            <children>
+                <Label text="Assess Flood Risk" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                <ComboBox fx:id="districtComboBox" prefWidth="395.0" promptText="Select a district" />
+                <TextField fx:id="riverLevelField" promptText="River level (m), e.g. 4.2" />
+                <TextField fx:id="rainfallField" promptText="Rainfall (mm/h), e.g. 120" />
+                <Button text="Assess Risk" onAction="#onAssessClicked" />
+                <Label fx:id="riskLabel" text="Risk: -" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                <Label fx:id="messageLabel" wrapText="true" />
+                <Label text="Alerts sent" />
+                <ListView fx:id="alertListView" prefHeight="110.0" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

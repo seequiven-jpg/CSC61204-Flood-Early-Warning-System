@@ -1,12 +1,13 @@
 package com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example;
 
+import com.group.floodwarning.evacuation.EvacuationCenter;
+import com.group.floodwarning.evacuation.JSONEvacuationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
