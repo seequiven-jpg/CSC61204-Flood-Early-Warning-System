@@ -8,7 +8,7 @@
 
    <children>
 
-      <Pane prefHeight="400.0" prefWidth="173.0" style="-fx-background-color: #89CFF0;">
+      <Pane prefHeight="400.0" prefWidth="173.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" style="-fx-background-color: #89CFF0;">
 
          <children>
             <Button fx:id="button1" layoutX="24.0" layoutY="90.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="126.0" text="Notification" />
@@ -31,9 +31,9 @@
          </font>
       </Label>
 
-      <ComboBox fx:id="districtComboBox" layoutX="313.0" layoutY="141.0" prefWidth="150.0" promptText="Select a District" />
+      <ComboBox fx:id="districtComboBox" layoutX="290.0" layoutY="141.0" prefWidth="280.0" promptText="Select a District" />
 
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="210.0" layoutY="200.0" prefHeight="180.0" prefWidth="370.0" vbarPolicy="AS_NEEDED">
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="210.0" layoutY="200.0" prefHeight="180.0" prefWidth="370.0" vbarPolicy="AS_NEEDED" AnchorPane.leftAnchor="210.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="200.0" AnchorPane.bottomAnchor="24.0">
 
          <content>
             <VBox fx:id="centreListContainer" fillWidth="true" spacing="15.0" />

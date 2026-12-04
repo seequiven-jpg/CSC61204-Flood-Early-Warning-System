@@ -32,7 +32,4 @@ public final class loginFrame extends AuthForm {
         }
     }
 
-    public void showForm() {
-        open();
-    }
 }
