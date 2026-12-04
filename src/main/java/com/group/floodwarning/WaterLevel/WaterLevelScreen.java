@@ -39,6 +39,19 @@ public final class WaterLevelScreen {
     }
 
     static void show(FloodReportGenerator reportGenerator) {
+        JFrame window = new JFrame("Flood water levels");
+        window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        window.setContentPane(createContent(reportGenerator));
+        window.pack();
+        window.setLocationRelativeTo(null);
+        window.setVisible(true);
+    }
+
+    public static JPanel createContent() {
+        return createContent(FloodReportGenerator.live());
+    }
+
+    static JPanel createContent(FloodReportGenerator reportGenerator) {
         // Create a read-only table for station readings and their danger status.
         String[] columns = {"Station", "Water level", "Danger threshold", "Danger status"};
         DefaultTableModel model = new DefaultTableModel(columns, 0) {
@@ -54,14 +67,8 @@ public final class WaterLevelScreen {
         content.add(createSidebar(), BorderLayout.WEST);
         content.add(createReadingPanel(model), BorderLayout.CENTER);
 
-        JFrame window = new JFrame("Flood water levels");
-        window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        window.setContentPane(content);
-        window.pack();
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
-
         loadReadings(reportGenerator, model);
+        return content;
     }
 
     // Build the blue panel with the screen title.
@@ -104,7 +111,7 @@ public final class WaterLevelScreen {
         table.setFillsViewportHeight(true);
         table.setPreferredScrollableViewportSize(new Dimension(830, 360));
 
-        int[] columnWidths = {400, 140, 155, 135};
+        int[] columnWidths = {365, 140, 175, 150};
         for (int index = 0; index < columnWidths.length; index++) {
             int alignment = index == 0 ? SwingConstants.LEADING : SwingConstants.TRAILING;
             var column = table.getColumnModel().getColumn(index);

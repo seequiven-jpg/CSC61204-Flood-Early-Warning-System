@@ -8,12 +8,18 @@ import com.group.floodwarning.view.loginFrame;
 import com.group.floodwarning.view.registerFrame;
 
 import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JButton;
+import java.awt.Dimension;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.util.Arrays;
 
 public final class authController {
     private final authService service;
-    private JFrame currentView;
+    private JFrame window;
+    private JPanel currentView;
 
     public authController(authService service) {
         this.service = service;
@@ -29,8 +35,7 @@ public final class authController {
 
     public void showRegister() {
         registerFrame view = new registerFrame(this);
-        changeView(view);
-        view.showForm();
+        changeView(view, view.getDefaultButton());
     }
 
     public void showRegistrationSuccess() {
@@ -56,23 +61,43 @@ public final class authController {
     }
 
     public void showDashboard(User user) {
-        DashboardView view = new DashboardView();
+        DashboardView view = new DashboardView(this::showResidentLogin);
         DashboardController dashboard = new DashboardController(view);
         dashboard.showMessage("Welcome, " + user.name() + " (" + user.role() + ")");
-        changeView(view);
-        view.setVisible(true);
+        changeView(view, null);
     }
 
     private void showLogin(Role role, String message) {
         loginFrame view = new loginFrame(this, role, message);
-        changeView(view);
-        view.showForm();
+        changeView(view, view.getDefaultButton());
     }
 
-    private void changeView(JFrame nextView) {
-        if (currentView != null) {
-            currentView.dispose();
+    private void changeView(JPanel nextView, JButton defaultButton) {
+        if (window == null) {
+            window = new JFrame("Community Flood Early Warning");
+            window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            window.setMinimumSize(new Dimension(1000, 680));
+            window.setSize(1140, 720);
+            window.setLocationRelativeTo(null);
+            window.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent event) {
+                    closeCurrentPage();
+                }
+            });
         }
+        closeCurrentPage();
         currentView = nextView;
+        window.setContentPane(nextView);
+        window.getRootPane().setDefaultButton(defaultButton);
+        window.revalidate();
+        window.repaint();
+        window.setVisible(true);
+    }
+
+    private void closeCurrentPage() {
+        if (currentView instanceof DashboardView dashboard) {
+            dashboard.close();
+        }
     }
 }

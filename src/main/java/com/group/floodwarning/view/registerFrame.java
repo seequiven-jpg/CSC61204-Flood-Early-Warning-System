@@ -31,7 +31,4 @@ public final class registerFrame extends AuthForm {
         link("Back to resident login", controller::showResidentLogin);
     }
 
-    public void showForm() {
-        open();
-    }
 }

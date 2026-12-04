@@ -56,6 +56,15 @@ public class NotificationController {
     private FloodReading pendingReading;
     private FloodMonitoringService monitoringService;
     private Animation activeFlash;
+    private Runnable evacuationNavigation;
+
+    public void setEvacuationNavigation(Runnable navigation) {
+        evacuationNavigation = navigation;
+    }
+
+    public void dispose() {
+        stopFlash();
+    }
 
     @FXML
     public void initialize() {
@@ -89,6 +98,10 @@ public class NotificationController {
 
     @FXML
     private void openEvacuationCenters() {
+        if (evacuationNavigation != null) {
+            evacuationNavigation.run();
+            return;
+        }
         try {
             Parent root = FXMLLoader.load(getClass().getResource("/showevaccenter.fxml"));
             districtComboBox.getScene().setRoot(root);
@@ -109,7 +122,11 @@ public class NotificationController {
 
     private double parseNumber(String text, String fieldName) {
         try {
-            return Double.parseDouble(text.trim());
+            double value = Double.parseDouble(text.trim());
+            if (!Double.isFinite(value) || value < 0) {
+                throw new IllegalArgumentException(fieldName + " must be a finite, non-negative number.");
+            }
+            return value;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(fieldName + " must be a number, e.g. 4.2");
         }

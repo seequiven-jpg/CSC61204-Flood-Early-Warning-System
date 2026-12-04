@@ -2,61 +2,73 @@ package com.group.floodwarning.view;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.plaf.basic.BasicButtonUI;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
+import javax.imageio.ImageIO;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
 
-abstract class AuthForm extends JFrame {
-    private static final Color BACKGROUND = new Color(0xe9e9e9);
+abstract class AuthForm extends JPanel {
+    private static final Color NAVY = new Color(0x052851);
+    private static final Color TEAL = new Color(0x007F80);
+    private static final Color ORANGE = new Color(0xF29A17);
+    private static final Font BODY_FONT = new Font("Segoe UI", Font.PLAIN, 14);
+    private static final int FORM_WIDTH = 360;
     private final JPanel form = new JPanel();
     private final JLabel feedback = new JLabel(" ", SwingConstants.CENTER);
     private final List<JComponent> controls = new ArrayList<>();
+    private JButton defaultButton;
 
     AuthForm(String title) {
-        super(title + " | Flood Warning App");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(820, 560));
+        super(new BorderLayout());
+        setMinimumSize(new Dimension(920, 680));
 
         JPanel columns = new JPanel(new GridLayout(1, 2));
-        columns.setBackground(BACKGROUND);
-        setContentPane(columns);
+        columns.setBackground(Color.WHITE);
+        add(columns, BorderLayout.CENTER);
 
         JPanel left = new JPanel(new GridBagLayout());
         left.setOpaque(false);
-        left.setBorder(new EmptyBorder(24, 32, 24, 32));
+        left.setBorder(new EmptyBorder(32, 36, 32, 36));
         left.add(form);
         columns.add(left);
 
         form.setOpaque(false);
         form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
         JLabel heading = new JLabel(title);
-        heading.setFont(heading.getFont().deriveFont(Font.BOLD, 29f));
-        addCentered(heading, 22);
+        heading.setFont(BODY_FONT.deriveFont(Font.BOLD, 30f));
+        heading.setForeground(NAVY);
+        addCentered(heading, 10);
+        JPanel accent = new JPanel();
+        accent.setBackground(ORANGE);
+        accent.setMaximumSize(new Dimension(44, 4));
+        accent.setPreferredSize(new Dimension(44, 4));
+        addCentered(accent, 26);
 
         JPanel right = new JPanel(new GridBagLayout());
-        right.setOpaque(false);
-        right.setBorder(BorderFactory.createMatteBorder(0, 1, 0, 0, new Color(0x999999)));
+        right.setBackground(new Color(0xEAF6F7));
+        right.setBorder(BorderFactory.createMatteBorder(0, 1, 0, 0, new Color(0xD5E8ED)));
         JPanel branding = new JPanel();
         branding.setOpaque(false);
         branding.setLayout(new BoxLayout(branding, BoxLayout.Y_AXIS));
-        JLabel appName = new JLabel("FLOOD WARNING APP");
-        appName.setFont(appName.getFont().deriveFont(Font.BOLD, 31f));
-        appName.setAlignmentX(Component.CENTER_ALIGNMENT);
-        branding.add(appName);
-        branding.add(Box.createVerticalStrut(14));
-        JLabel description = new JLabel("Community Flood Early Warning System");
-        description.setFont(description.getFont().deriveFont(16f));
+        JLabel logo = new JLabel(loadLogo());
+        logo.getAccessibleContext().setAccessibleName("Flood Warning Community Alert logo");
+        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        branding.add(logo);
+        branding.add(Box.createVerticalStrut(26));
+        JLabel description = new JLabel("<html><div style='text-align:center'>Community Flood<br>Early Warning System</div></html>");
+        description.setFont(BODY_FONT.deriveFont(17f));
+        description.setForeground(NAVY);
+        description.setHorizontalAlignment(SwingConstants.CENTER);
+        description.setMaximumSize(new Dimension(340, 64));
+        description.setPreferredSize(new Dimension(340, 64));
         description.setAlignmentX(Component.CENTER_ALIGNMENT);
         branding.add(description);
-        branding.add(Box.createVerticalStrut(22));
-        JComponent symbol = new FloodSymbol();
-        symbol.setAlignmentX(Component.CENTER_ALIGNMENT);
-        symbol.setMaximumSize(symbol.getPreferredSize());
-        branding.add(symbol);
         right.add(branding);
         columns.add(right);
     }
@@ -64,25 +76,38 @@ abstract class AuthForm extends JFrame {
     final void field(String label, JTextField input) {
         JLabel caption = new JLabel(label);
         caption.setLabelFor(input);
+        caption.setFont(BODY_FONT.deriveFont(Font.BOLD));
+        caption.setForeground(NAVY);
         JPanel group = new JPanel(new BorderLayout(0, 5));
         group.setOpaque(false);
         group.add(caption, BorderLayout.NORTH);
-        input.setPreferredSize(new Dimension(342, 32));
+        input.setPreferredSize(new Dimension(FORM_WIDTH, 32));
+        input.setBackground(Color.WHITE);
         group.add(input, BorderLayout.CENTER);
+        group.setMaximumSize(new Dimension(FORM_WIDTH, group.getPreferredSize().height));
         controls.add(input);
-        addCentered(group, 12);
+        addCentered(group, 16);
     }
 
     final void submit(String label, Runnable action) {
         JButton button = new JButton(label);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 35));
-        button.setPreferredSize(new Dimension(342, 35));
+        button.setUI(new BasicButtonUI());
+        button.setBackground(TEAL);
+        button.setForeground(Color.WHITE);
+        button.setFont(BODY_FONT.deriveFont(Font.BOLD, 16f));
+        button.setOpaque(true);
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 3, 0, NAVY), new EmptyBorder(9, 16, 9, 16)));
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        button.setMaximumSize(new Dimension(FORM_WIDTH, 46));
+        button.setPreferredSize(new Dimension(FORM_WIDTH, 46));
         button.addActionListener(event -> action.run());
         controls.add(button);
         addCentered(button, 8);
-        getRootPane().setDefaultButton(button);
+        defaultButton = button;
 
-        feedback.setPreferredSize(new Dimension(342, 42));
+        feedback.setFont(BODY_FONT.deriveFont(13f));
+        feedback.setPreferredSize(new Dimension(FORM_WIDTH, 60));
         feedback.setMaximumSize(feedback.getPreferredSize());
         feedback.getAccessibleContext().setAccessibleName("Status");
         addCentered(feedback, 4);
@@ -90,7 +115,8 @@ abstract class AuthForm extends JFrame {
 
     final void link(String label, Runnable action) {
         JButton button = new JButton("<html><u>" + label + "</u></html>");
-        button.setForeground(new Color(0x1747ad));
+        button.setFont(BODY_FONT);
+        button.setForeground(TEAL);
         button.setContentAreaFilled(false);
         button.setBorder(new EmptyBorder(4, 6, 4, 6));
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -101,8 +127,8 @@ abstract class AuthForm extends JFrame {
     }
 
     final void showFeedback(String message, boolean error) {
-        feedback.setForeground(error ? new Color(0x9c2222) : new Color(0x25542e));
-        feedback.setText("<html><div style='text-align:center; width:235px'>" + message + "</div></html>");
+        feedback.setForeground(error ? new Color(0xB23A31) : TEAL);
+        feedback.setText("<html><div style='text-align:center; width:250px'>" + message + "</div></html>");
     }
 
     final <T> void runTask(Callable<T> task, Consumer<T> success) {
@@ -136,11 +162,8 @@ abstract class AuthForm extends JFrame {
         }.execute();
     }
 
-    final void open() {
-        pack();
-        setSize(Math.max(getWidth(), 920), Math.max(getHeight(), 580));
-        setLocationRelativeTo(null);
-        setVisible(true);
+    public final JButton getDefaultButton() {
+        return defaultButton;
     }
 
     private void addCentered(JComponent component, int gap) {
@@ -149,35 +172,37 @@ abstract class AuthForm extends JFrame {
         form.add(Box.createVerticalStrut(gap));
     }
 
-    private static final class FloodSymbol extends JComponent {
-        @Override
-        public Dimension getPreferredSize() {
-            return new Dimension(142, 95);
-        }
-
-        @Override
-        protected void paintComponent(Graphics graphics) {
-            super.paintComponent(graphics);
-            Graphics2D drawing = (Graphics2D) graphics.create();
-            try {
-                drawing.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                drawing.setColor(new Color(0x262626));
-                drawing.setStroke(new BasicStroke(3, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-                drawing.drawPolygon(new int[]{71, 43, 99}, new int[]{6, 55, 55}, 3);
-                drawing.drawLine(71, 24, 71, 38);
-                drawing.fillOval(69, 44, 4, 4);
-                for (int y : new int[]{68, 82}) {
-                    java.awt.geom.Path2D wave = new java.awt.geom.Path2D.Double();
-                    wave.moveTo(16, y);
-                    for (int x = 16; x < 112; x += 28) {
-                        wave.quadTo(x + 7, y - 8, x + 14, y);
-                        wave.quadTo(x + 21, y + 8, x + 28, y);
-                    }
-                    drawing.draw(wave);
+    private static ImageIcon loadLogo() {
+        try {
+            BufferedImage image = ImageIO.read(AuthForm.class.getResource("/images/flood-warning-logo.png"));
+            int width = 340;
+            int height = width * image.getHeight() / image.getWidth();
+            // Draw from the original pixels at the display's scale, including HiDPI.
+            return new ImageIcon(image) {
+                @Override
+                public int getIconWidth() {
+                    return width;
                 }
-            } finally {
-                drawing.dispose();
-            }
+
+                @Override
+                public int getIconHeight() {
+                    return height;
+                }
+
+                @Override
+                public synchronized void paintIcon(Component component, Graphics graphics, int x, int y) {
+                    Graphics2D drawing = (Graphics2D) graphics.create();
+                    try {
+                        drawing.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                                RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+                        drawing.drawImage(image, x, y, width, height, component);
+                    } finally {
+                        drawing.dispose();
+                    }
+                }
+            };
+        } catch (IOException | IllegalArgumentException e) {
+            throw new IllegalStateException("Could not load the Flood Warning logo.", e);
         }
     }
 }
