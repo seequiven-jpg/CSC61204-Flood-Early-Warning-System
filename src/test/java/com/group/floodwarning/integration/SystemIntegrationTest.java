@@ -181,6 +181,8 @@ class SystemIntegrationTest {
     /** Category 4: End-to-end logic - auth + repository + evacuation & notification pipeline + FXML. */
     @Test
     void endToEndLogic_authEvacuationAndMonitoringPipelineWorkTogether() throws Exception {
+        assumeFalse(GraphicsEnvironment.isHeadless(), "JavaFX runtime requires a display.");
+
         initFxRuntime();
 
         userRepository repo = new userRepository(tempDir.resolve("e2e-users.txt"));
