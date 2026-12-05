@@ -29,7 +29,7 @@ class ConsoleNotificationSenderTest {
     }
 
     @Test
-    void send_validRecipientSubjectAndMessage_writesFormattedLinesToConsole() {
+    void send_validMessage_printsFormattedLines() {
         ConsoleNotificationSender sender = new ConsoleNotificationSender();
 
         sender.send("resident@example.com", "Flood DANGER alert: Gombak", "Evacuate immediately.");

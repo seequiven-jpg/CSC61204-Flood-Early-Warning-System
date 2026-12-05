@@ -51,7 +51,7 @@ class ShelterAwareFloodAlertObserverTest {
 
     @ParameterizedTest
     @EnumSource(RiskLevel.class)
-    void onRiskChanged_allRiskLevels_sendsSubjectAndActionToAllRecipients(RiskLevel level) {
+    void onRiskChanged_everyRiskLevel_alertsAllRecipients(RiskLevel level) {
         List<String> recipients = List.of("alice@example.com", "bob@example.com");
         ShelterAwareFloodAlertObserver observer =
             new ShelterAwareFloodAlertObserver(recipients, repository, recordingSender);
@@ -68,7 +68,7 @@ class ShelterAwareFloodAlertObserverTest {
     }
 
     @Test
-    void onRiskChanged_dangerWithAvailableShelters_recommendsShelterWithMostBeds() {
+    void onRiskChanged_dangerWithOpenShelters_recommendsMostBeds() {
         ShelterAwareFloodAlertObserver observer =
             new ShelterAwareFloodAlertObserver(List.of("resident@example.com"), repository, recordingSender);
         FloodReading reading = new FloodReading("kampung baru", 4.2, 125.0, "2026-11-24T18:05:00");
@@ -80,7 +80,7 @@ class ShelterAwareFloodAlertObserverTest {
     }
 
     @Test
-    void onRiskChanged_warningWithNoAvailableShelters_reportsNoAvailableBeds() {
+    void onRiskChanged_noOpenShelters_reportsNoBeds() {
         ShelterRepository emptyRepo = new ShelterRepository(List.of(
             new Shelter("Full Hall", "Taman Sri Muda", 60, 60)
         ));
@@ -96,7 +96,7 @@ class ShelterAwareFloodAlertObserverTest {
     }
 
     @Test
-    void findAvailableByLocation_matchingCaseAndWhitespace_returnsOnlyOpenShelters() {
+    void findAvailableByLocation_upperCaseWithSpaces_returnsOpenShelters() {
         List<Shelter> available = repository.findAvailableByLocation("  KAMPUNG BARU  ");
 
         assertEquals(2, available.size());

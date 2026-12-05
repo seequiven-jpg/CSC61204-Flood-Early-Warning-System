@@ -1,4 +1,4 @@
-package com.group.floodwarning.ShowEvacuationCenters.src.main.java.org.example;
+package com.group.floodwarning.evacuation;
 
 import com.group.floodwarning.evacuation.EvacuationCenter;
 import com.group.floodwarning.evacuation.JSONEvacuationRepository;
@@ -28,7 +28,7 @@ class JSONEvacuationRepositoryTest {
     }
 
     @Test
-    void getCentersByDistrict_knownDistrictWithWhitespaceAndCase_returnsCenters() {
+    void getCentersByDistrict_upperCaseWithSpaces_returnsCenters() {
         String firstDistrict = repository.getAllDistricts().get(0);
         List<EvacuationCenter> centers = repository.getCentersByDistrict("  " + firstDistrict.toUpperCase() + "  ");
 

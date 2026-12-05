@@ -32,7 +32,7 @@ class FloodMonitoringServiceTest {
     }
 
     @Test
-    void constructorAndAddObserver_nullArguments_throwNullPointerException() {
+    void constructorAndAddObserver_nullArguments_throwNullPointer() {
         FloodDataClient dummyClient = List::of;
         FloodMonitoringService service = new FloodMonitoringService(dummyClient, strategy);
 
@@ -61,7 +61,7 @@ class FloodMonitoringServiceTest {
     }
 
     @Test
-    void assessLatestReadings_riskEscalatesThenStaysSame_notifiesOnlyOnChange() throws Exception {
+    void assessLatestReadings_sameRiskTwice_notifiesOnlyOnce() throws Exception {
         AtomicReference<List<FloodReading>> batch = new AtomicReference<>(List.of(
             new FloodReading("Taman Sri Muda", 3.2, 85.0, "2026-11-24T18:00:00")
         ));

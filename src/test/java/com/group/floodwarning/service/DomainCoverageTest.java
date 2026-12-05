@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class DomainCoverageTest {
 
     @Test
-    void evacuationCenterAndService_gettersVacancyAndSearch_returnExpectedValues() {
+    void evacuationService_centresAndSearch_returnExpectedValues() {
         assertThrows(IllegalArgumentException.class, () -> new EvacuationService(null));
 
         EvacuationCenter openCenter = new EvacuationCenter();
@@ -96,7 +96,7 @@ class DomainCoverageTest {
     }
 
     @Test
-    void userRepository_missingFileDuplicateAdminAndMalformedLines_handlesSafely(@TempDir Path tempDir) throws Exception {
+    void userRepository_missingDuplicateAndMalformed_handlesSafely(@TempDir Path tempDir) throws Exception {
         Path badFile = tempDir.resolve("bad-users.txt");
         Files.writeString(badFile, "broken-line-without-enough-fields\n");
         userRepository badRepo = new userRepository(badFile);
@@ -117,7 +117,7 @@ class DomainCoverageTest {
     }
 
     @Test
-    void repositoriesAndAuthService_jsonSheltersAndAuth_behavesAsExpected(@TempDir Path tempDir) throws Exception {
+    void repositoriesAndAuth_validAndInvalidLogins_behaveAsExpected(@TempDir Path tempDir) throws Exception {
         JSONEvacuationRepository jsonRepo = new JSONEvacuationRepository();
         assertFalse(jsonRepo.getAllDistricts().isEmpty());
         assertTrue(jsonRepo.getCentersByDistrict("NonExistentDistrict").isEmpty());
