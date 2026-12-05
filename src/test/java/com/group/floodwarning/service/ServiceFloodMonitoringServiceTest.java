@@ -30,7 +30,7 @@ class ServiceFloodMonitoringServiceTest {
     }
 
     @Test
-    void constructorAndAddObserver_nullArguments_throwNullPointerException() {
+    void constructorAndAddObserver_nullArguments_throwNullPointer() {
         FloodDataClient client = List::of;
         FloodMonitoringService service = new FloodMonitoringService(client, thresholdStrategy);
 

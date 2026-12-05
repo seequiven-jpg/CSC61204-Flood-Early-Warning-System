@@ -85,7 +85,7 @@ class EvacuationServiceTest {
     }
 
     @Test
-    void jsonRepositoryIntegration_loadsResourceFile_returnsNonEmptyDistricts() {
+    void jsonRepository_realResourceFile_returnsDistricts() {
         EvacuationService jsonService = new EvacuationService(new JSONEvacuationRepository());
 
         List<String> districts = jsonService.getAvailableDistricts();

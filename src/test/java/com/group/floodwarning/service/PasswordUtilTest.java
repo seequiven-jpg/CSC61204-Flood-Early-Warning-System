@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class PasswordUtilTest {
 
     @Test
-    void hashAndMatches_validPassword_verifiesCorrectAndRejectsWrongPassword() {
+    void hashAndMatches_validPassword_acceptsRightRejectsWrong() {
         char[] raw = "StrongPass123!".toCharArray();
         String firstHash = passwordUtil.hash(raw);
         String secondHash = passwordUtil.hash("StrongPass123!".toCharArray());

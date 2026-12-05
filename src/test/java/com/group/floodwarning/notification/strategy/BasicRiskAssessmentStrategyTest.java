@@ -47,7 +47,7 @@ class BasicRiskAssessmentStrategyTest {
     }
 
     @Test
-    void assess_combinedModerateRiverAndRainfall_returnsConsistentReadingAndLevel() {
+    void assess_moderateRiverAndRainfall_returnsWarning() {
         FloodReading reading = new FloodReading("Ampang", 3.1, 75.0, "2026-11-24T18:15:00");
         RiskLevel level = strategy.assess(reading);
 
@@ -56,15 +56,5 @@ class BasicRiskAssessmentStrategyTest {
                 () -> assertEquals(3.1, reading.riverLevelMetres()),
                 () -> assertEquals(RiskLevel.WARNING, level)
         );
-    }
-
-    @Test
-    @Disabled("Paused for now so teammate builds stay green; re-enable for Section 4.2 report")
-    void assess_deliberateFailureExample_reportsExpectedVsActualMismatch() {
-        // High river and rainfall should return DANGER, but this test intentionally expects NORMAL
-        // to show a failing assertion example for Section 4.2.
-        FloodReading reading = new FloodReading("Klang", 4.5, 130.0, "2026-11-24T18:20:00");
-
-        assertEquals(RiskLevel.NORMAL, strategy.assess(reading));
     }
 }

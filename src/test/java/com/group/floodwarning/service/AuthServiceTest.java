@@ -25,7 +25,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void registersResidentAndReadsTheHashedAccountFromDisk() throws IOException {
+    void registerResident_validDetails_storesHashedAccountAndAllowsLogin() throws IOException {
         register(" AISYAH@example.com ");
         String row = Files.readString(users).strip();
         assertTrue(row.startsWith("Aisyah|aisyah@example.com|RESIDENT|pbkdf2-sha256$600000$"));
@@ -38,7 +38,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void rejectsDuplicateEmailRegardlessOfCase() throws IOException {
+    void registerResident_duplicateEmailAnyCase_throwsIllegalArgument() throws IOException {
         register("aisyah@example.com");
         assertEquals("This email address is already registered.", assertThrows(IllegalArgumentException.class,
                 () -> register("AISYAH@example.com")).getMessage());
@@ -46,7 +46,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void rejectsInvalidRegistrationFields() {
+    void registerResident_invalidFields_throwsIllegalArgument() {
         assertInvalidRegistration(" ", "aisyah@example.com", password(), password());
         assertInvalidRegistration("A|B", "aisyah@example.com", password(), password());
         assertInvalidRegistration("Aisyah", "invalid", password(), password());
@@ -56,21 +56,21 @@ class AuthServiceTest {
     }
 
     @Test
-    void rejectsWrongPassword() throws IOException {
+    void login_wrongPassword_throwsIllegalArgument() throws IOException {
         register("aisyah@example.com");
         assertThrows(IllegalArgumentException.class,
                 () -> service.login("aisyah@example.com", "wrong password".toCharArray(), Role.RESIDENT));
     }
 
     @Test
-    void refusesAResidentOnTheAdminForm() throws IOException {
+    void login_residentOnAdminForm_throwsIllegalArgument() throws IOException {
         register("aisyah@example.com");
         assertThrows(IllegalArgumentException.class,
                 () -> service.login("aisyah@example.com", password(), Role.ADMIN));
     }
 
     @Test
-    void provisionsTheFirstAdminAndRestrictsLoginToTheAdminRole() throws IOException {
+    void createFirstAdmin_validDetails_allowsAdminLoginOnly() throws IOException {
         service.createFirstAdmin("Officer Demo", "officer@example.com", password(), password());
         assertEquals(Role.ADMIN, service.login("officer@example.com", password(), Role.ADMIN).role());
         assertThrows(IllegalArgumentException.class,
@@ -81,7 +81,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void usesADifferentSaltForAccountsWithTheSamePassword() throws IOException {
+    void registerResident_samePasswordTwice_storesDifferentHashes() throws IOException {
         register("aisyah@example.com");
         register("another@example.com");
         var lines = Files.readAllLines(users);
@@ -89,7 +89,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void preservesMalformedFilesInsteadOfOverwritingThem() throws IOException {
+    void registerResident_malformedFile_throwsIOAndKeepsFile() throws IOException {
         Files.createDirectories(users.getParent());
         Files.writeString(users, "incomplete row");
         assertThrows(IOException.class, () -> register("aisyah@example.com"));

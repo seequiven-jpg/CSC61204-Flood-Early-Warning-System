@@ -31,7 +31,7 @@ class AuthFlowTest {
     @TempDir Path projectDirectory;
 
     @Test
-    void followsTheResidentAndAdminFormsThroughToTheDashboard() throws Exception {
+    void authFlow_residentAndAdminForms_reachDashboard() throws Exception {
         assumeFalse(GraphicsEnvironment.isHeadless(), "Swing requires a graphical environment.");
         authService service = new authService(new userRepository(projectDirectory.resolve("data/users.txt")));
         char[] adminPassword = "fixture-officer".toCharArray();
