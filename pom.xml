@@ -18,7 +18,6 @@
       <configuration>
         <excludes>
           <exclude>com/group/floodwarning/app/Main.class</exclude>
-          <exclude>com/group/floodwarning/app/CreateFirstAdmin.class</exclude>
           <exclude>com/group/floodwarning/WaterLevel/FloodWarningApp.class</exclude>
           <exclude>com/group/floodwarning/evacuation/EvacuationApp.class</exclude>
           <exclude>com/group/floodwarning/evacuation/ShowEvacuationCenters.class</exclude>

@@ -32,7 +32,7 @@ class AuthServiceTest {
         assertFalse(row.contains(new String(password())));
 
         authService reopened = new authService(new userRepository(users));
-        User user = reopened.login("aisyah@example.com", password(), Role.RESIDENT);
+        User user = reopened.login("aisyah@example.com", password());
         assertEquals("Aisyah", user.name());
         assertEquals(Role.RESIDENT, user.role());
     }
@@ -59,25 +59,16 @@ class AuthServiceTest {
     void login_wrongPassword_throwsIllegalArgument() throws IOException {
         register("aisyah@example.com");
         assertThrows(IllegalArgumentException.class,
-                () -> service.login("aisyah@example.com", "wrong password".toCharArray(), Role.RESIDENT));
+                () -> service.login("aisyah@example.com", "wrong password".toCharArray()));
     }
 
     @Test
-    void login_residentOnAdminForm_throwsIllegalArgument() throws IOException {
-        register("aisyah@example.com");
+    void login_legacyPrivilegedAccount_isRejected() throws IOException {
+        String hash = passwordUtil.hash(password());
+        Files.createDirectories(users.getParent());
+        Files.writeString(users, "Legacy Officer|officer@example.com|ADMIN|" + hash + System.lineSeparator());
         assertThrows(IllegalArgumentException.class,
-                () -> service.login("aisyah@example.com", password(), Role.ADMIN));
-    }
-
-    @Test
-    void createFirstAdmin_validDetails_allowsAdminLoginOnly() throws IOException {
-        service.createFirstAdmin("Officer Demo", "officer@example.com", password(), password());
-        assertEquals(Role.ADMIN, service.login("officer@example.com", password(), Role.ADMIN).role());
-        assertThrows(IllegalArgumentException.class,
-                () -> service.login("officer@example.com", password(), Role.RESIDENT));
-        assertEquals("The first admin account already exists.", assertThrows(IllegalArgumentException.class,
-                () -> service.createFirstAdmin("Second Officer", "other@example.com", password(), password()))
-                .getMessage());
+                () -> service.login("officer@example.com", password()));
     }
 
     @Test

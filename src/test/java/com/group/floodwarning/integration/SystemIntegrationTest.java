@@ -4,7 +4,6 @@ import com.group.floodwarning.controller.authController;
 import com.group.floodwarning.evacuation.EvacuationController;
 import com.group.floodwarning.evacuation.EvacuationService;
 import com.group.floodwarning.evacuation.JSONEvacuationRepository;
-import com.group.floodwarning.model.User.Role;
 import com.group.floodwarning.notification.controller.NotificationController;
 import com.group.floodwarning.notification.model.FloodReading;
 import com.group.floodwarning.notification.model.RiskLevel;
@@ -189,7 +188,7 @@ class SystemIntegrationTest {
         authService auth = new authService(repo);
         auth.registerResident("Amina", "amina@example.com",
                 "Secret123!".toCharArray(), "Secret123!".toCharArray());
-        var user = auth.login("amina@example.com", "Secret123!".toCharArray(), Role.RESIDENT);
+        var user = auth.login("amina@example.com", "Secret123!".toCharArray());
         assertEquals("Amina", user.name());
 
         EvacuationService service = new EvacuationService(new JSONEvacuationRepository());

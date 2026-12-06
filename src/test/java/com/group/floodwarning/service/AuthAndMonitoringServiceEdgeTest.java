@@ -26,18 +26,13 @@ class AuthAndMonitoringServiceEdgeTest {
         userRepository repo = new userRepository(tempDir.resolve("users.txt"));
         authService service = new authService(repo);
 
-        service.createFirstAdmin("First Admin", "admin@example.com",
-                "Secret123!".toCharArray(), "Secret123!".toCharArray());
         service.registerResident("Resident One", "res1@example.com",
                 "Resident123!".toCharArray(), "Resident123!".toCharArray());
 
-        User loggedIn = service.login("ADMIN@example.com", "Secret123!".toCharArray(), User.Role.ADMIN);
+        User loggedIn = service.login("RES1@example.com", "Resident123!".toCharArray());
 
         assertAll(
-                () -> assertEquals("First Admin", loggedIn.name()),
-                () -> assertThrows(IllegalArgumentException.class, () ->
-                        service.createFirstAdmin("Second Admin", "admin2@example.com",
-                                "Secret123!".toCharArray(), "Secret123!".toCharArray())),
+                () -> assertEquals("Resident One", loggedIn.name()),
                 () -> assertThrows(IllegalArgumentException.class, () ->
                         service.registerResident("Dup", "res1@example.com",
                                 "Resident123!".toCharArray(), "Resident123!".toCharArray())),
@@ -54,11 +49,9 @@ class AuthAndMonitoringServiceEdgeTest {
                         service.registerResident("Mismatch", "mm@example.com",
                                 "Resident123!".toCharArray(), "Different123!".toCharArray())),
                 () -> assertThrows(IllegalArgumentException.class, () ->
-                        service.login("res1@example.com", "Resident123!".toCharArray(), User.Role.ADMIN)),
+                        service.login("res1@example.com", "WrongPass!".toCharArray())),
                 () -> assertThrows(IllegalArgumentException.class, () ->
-                        service.login("res1@example.com", "WrongPass!".toCharArray(), User.Role.RESIDENT)),
-                () -> assertThrows(IllegalArgumentException.class, () ->
-                        service.login("res1@example.com", new char[0], User.Role.RESIDENT))
+                        service.login("res1@example.com", new char[0]))
         );
     }
 

@@ -33,8 +33,7 @@ class AuthControllerTest {
 
         User loggedIn = controller.login(
                 "nadia@example.com",
-                "SecretPass123!".toCharArray(),
-                Role.RESIDENT
+                "SecretPass123!".toCharArray()
         );
 
         assertAll(
@@ -42,7 +41,7 @@ class AuthControllerTest {
                 () -> assertEquals("nadia@example.com", loggedIn.email()),
                 () -> assertEquals(Role.RESIDENT, loggedIn.role()),
                 () -> assertThrows(IllegalArgumentException.class,
-                        () -> controller.login("nadia@example.com", "WrongPass123!".toCharArray(), Role.RESIDENT))
+                        () -> controller.login("nadia@example.com", "WrongPass123!".toCharArray()))
         );
     }
 }

@@ -1,7 +1,6 @@
 package com.group.floodwarning.controller;
 
 import com.group.floodwarning.model.User;
-import com.group.floodwarning.model.User.Role;
 import com.group.floodwarning.service.authService;
 import com.group.floodwarning.view.DashboardView;
 import com.group.floodwarning.view.loginFrame;
@@ -26,11 +25,7 @@ public final class authController {
     }
 
     public void showResidentLogin() {
-        showLogin(Role.RESIDENT, null);
-    }
-
-    public void showAdminLogin() {
-        showLogin(Role.ADMIN, null);
+        showLogin(null);
     }
 
     public void showRegister() {
@@ -39,7 +34,7 @@ public final class authController {
     }
 
     public void showRegistrationSuccess() {
-        showLogin(Role.RESIDENT, "Registration is successful!");
+        showLogin("Registration is successful!");
     }
 
     public void registerResident(String name, String email, char[] password, char[] confirmation)
@@ -52,9 +47,9 @@ public final class authController {
         }
     }
 
-    public User login(String email, char[] password, Role role) throws IOException {
+    public User login(String email, char[] password) throws IOException {
         try {
-            return service.login(email, password, role);
+            return service.login(email, password);
         } finally {
             Arrays.fill(password, '\0');
         }
@@ -67,8 +62,8 @@ public final class authController {
         changeView(view, null);
     }
 
-    private void showLogin(Role role, String message) {
-        loginFrame view = new loginFrame(this, role, message);
+    private void showLogin(String message) {
+        loginFrame view = new loginFrame(this, message);
         changeView(view, view.getDefaultButton());
     }
 
