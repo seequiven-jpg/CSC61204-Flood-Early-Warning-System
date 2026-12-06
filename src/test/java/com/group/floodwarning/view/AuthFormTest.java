@@ -1,7 +1,6 @@
 package com.group.floodwarning.view;
 
 import com.group.floodwarning.controller.authController;
-import com.group.floodwarning.model.User.Role;
 import com.group.floodwarning.repository.userRepository;
 import com.group.floodwarning.service.authService;
 import org.junit.jupiter.api.Test;
@@ -55,7 +54,7 @@ class AuthFormTest {
         assumeFalse(GraphicsEnvironment.isHeadless(), HEADLESS_REASON);
         authController controller = controllerFor(projectDirectory.resolve("data/users.txt"));
         try {
-            loginFrame frame = onEdt(() -> new loginFrame(controller, Role.RESIDENT, null));
+            loginFrame frame = onEdt(() -> new loginFrame(controller, null));
             JLabel logoLabel = onEdt(() -> components(frame, JLabel.class).stream()
                     .filter(label -> "Flood Warning Community Alert logo"
                             .equals(label.getAccessibleContext().getAccessibleName()))

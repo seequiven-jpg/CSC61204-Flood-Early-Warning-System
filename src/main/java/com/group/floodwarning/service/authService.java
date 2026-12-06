@@ -23,28 +23,23 @@ public final class authService {
 
     public void registerResident(String name, String email, char[] password, char[] confirmation)
             throws IOException {
-        createAccount(name, email, password, confirmation, Role.RESIDENT);
+        createAccount(name, email, password, confirmation);
     }
 
-    public void createFirstAdmin(String name, String email, char[] password, char[] confirmation)
-            throws IOException {
-        createAccount(name, email, password, confirmation, Role.ADMIN);
-    }
-
-    public User login(String email, char[] password, Role requiredRole) throws IOException {
+    public User login(String email, char[] password) throws IOException {
         String normalizedEmail = validateEmail(email);
         if (password.length == 0 || password.length > MAX_PASSWORD_LENGTH) {
             throw new IllegalArgumentException("Enter your password (up to 128 characters).");
         }
 
         User user = repository.findByEmail(normalizedEmail).orElse(null);
-        if (user == null || user.role() != requiredRole || !passwordUtil.matches(password, user.passwordHash())) {
+        if (user == null || user.role() != Role.RESIDENT || !passwordUtil.matches(password, user.passwordHash())) {
             throw new IllegalArgumentException("Incorrect email or password, or this account does not have access to this sign-in page.");
         }
         return user;
     }
 
-    private void createAccount(String name, String email, char[] password, char[] confirmation, Role role)
+    private void createAccount(String name, String email, char[] password, char[] confirmation)
             throws IOException {
         String cleanName = name.strip();
         if (cleanName.isBlank() || cleanName.length() > 100 || cleanName.indexOf('|') >= 0
@@ -65,13 +60,10 @@ public final class authService {
             throw new IllegalArgumentException("This email address is already registered.");
         }
 
-        User user = new User(cleanName, normalizedEmail, role, passwordUtil.hash(password));
+        User user = new User(cleanName, normalizedEmail, Role.RESIDENT, passwordUtil.hash(password));
         AddResult result = repository.add(user);
         if (result == AddResult.DUPLICATE_EMAIL) {
             throw new IllegalArgumentException("This email address is already registered.");
-        }
-        if (result == AddResult.ADMIN_ALREADY_EXISTS) {
-            throw new IllegalArgumentException("The first admin account already exists.");
         }
     }
 

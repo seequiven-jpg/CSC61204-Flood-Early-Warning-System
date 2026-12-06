@@ -68,7 +68,7 @@ class EvacuationAndRepositoryTests {
         userRepository repo = new userRepository(file);
 
         User u1 = new User("Ali", "ali@example.com", Role.RESIDENT, "hash1");
-        User u2 = new User("Admin", "admin@example.com", Role.ADMIN, "hash2");
+        User u2 = new User("Budi", "budi@example.com", Role.RESIDENT, "hash2");
         assertEquals(userRepository.AddResult.SAVED, repo.add(u1));
         assertEquals(userRepository.AddResult.SAVED, repo.add(u2));
 
@@ -78,8 +78,7 @@ class EvacuationAndRepositoryTests {
         assertAll(
                 () -> assertTrue(repo.findByEmail("ali@example.com").isPresent()),
                 () -> assertEquals(userRepository.AddResult.DUPLICATE_EMAIL, repo.add(u1)),
-                () -> assertEquals(userRepository.AddResult.ADMIN_ALREADY_EXISTS,
-                        repo.add(new User("Admin2", "admin2@example.com", Role.ADMIN, "hash3")))
+                () -> assertEquals(userRepository.AddResult.DUPLICATE_EMAIL, repo.add(u2))
         );
     }
 }

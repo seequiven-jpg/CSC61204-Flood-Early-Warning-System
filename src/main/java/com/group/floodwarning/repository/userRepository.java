@@ -19,7 +19,7 @@ import static java.nio.file.StandardOpenOption.CREATE;
 import static java.nio.file.StandardOpenOption.WRITE;
 
 public final class userRepository {
-    public enum AddResult { SAVED, DUPLICATE_EMAIL, ADMIN_ALREADY_EXISTS }
+    public enum AddResult { SAVED, DUPLICATE_EMAIL }
 
     private final Path file;
 
@@ -41,9 +41,6 @@ public final class userRepository {
                 List<User> users = readUsers();
                 if (users.stream().anyMatch(saved -> saved.email().equalsIgnoreCase(user.email()))) {
                     return AddResult.DUPLICATE_EMAIL;
-                }
-                if (user.role() == Role.ADMIN && users.stream().anyMatch(saved -> saved.role() == Role.ADMIN)) {
-                    return AddResult.ADMIN_ALREADY_EXISTS;
                 }
                 users.add(user);
                 saveUsers(users);

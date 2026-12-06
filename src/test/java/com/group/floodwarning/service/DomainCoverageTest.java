@@ -105,14 +105,12 @@ class DomainCoverageTest {
         userRepository repo = new userRepository(tempDir.resolve("users.txt"));
         assertTrue(repo.findByEmail("nobody@example.com").isEmpty());
 
-        User admin1 = new User("Admin One", "admin1@example.com", Role.ADMIN, "pbkdf2-sha256$600000$c2FsdA==$aGFzaA==");
-        User admin2 = new User("Admin Two", "admin2@example.com", Role.ADMIN, "pbkdf2-sha256$600000$c2FsdA==$aGFzaA==");
+        User resident = new User("Resident One", "resident@example.com", Role.RESIDENT, "pbkdf2-sha256$600000$c2FsdA==$aGFzaA==");
 
         assertAll(
-            () -> assertEquals(userRepository.AddResult.SAVED, repo.add(admin1)),
-            () -> assertEquals(userRepository.AddResult.ADMIN_ALREADY_EXISTS, repo.add(admin2)),
-            () -> assertEquals(userRepository.AddResult.DUPLICATE_EMAIL, repo.add(admin1)),
-            () -> assertTrue(repo.findByEmail("ADMIN1@example.com").isPresent())
+            () -> assertEquals(userRepository.AddResult.SAVED, repo.add(resident)),
+            () -> assertEquals(userRepository.AddResult.DUPLICATE_EMAIL, repo.add(resident)),
+            () -> assertTrue(repo.findByEmail("RESIDENT@example.com").isPresent())
         );
     }
 
@@ -133,14 +131,11 @@ class DomainCoverageTest {
 
         userRepository repo = new userRepository(tempDir.resolve("auth-users.txt"));
         authService service = new authService(repo);
-        service.createFirstAdmin("First Admin", "admin@example.com", "AdminPass1!".toCharArray(), "AdminPass1!".toCharArray());
         service.registerResident("Resident User", "res@example.com", "ResPass1!".toCharArray(), "ResPass1!".toCharArray());
 
         assertAll(
-            () -> assertEquals("admin@example.com", service.login("admin@example.com", "AdminPass1!".toCharArray(), Role.ADMIN).email()),
-            () -> assertEquals("res@example.com", service.login("res@example.com", "ResPass1!".toCharArray(), Role.RESIDENT).email()),
-            () -> assertThrows(IllegalArgumentException.class, () -> service.login("admin@example.com", "ResPass1!".toCharArray(), Role.ADMIN)),
-            () -> assertThrows(IllegalArgumentException.class, () -> service.login("res@example.com", "ResPass1!".toCharArray(), Role.ADMIN))
+            () -> assertEquals("res@example.com", service.login("res@example.com", "ResPass1!".toCharArray()).email()),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.login("res@example.com", "WrongPass1!".toCharArray()))
         );
     }
 }

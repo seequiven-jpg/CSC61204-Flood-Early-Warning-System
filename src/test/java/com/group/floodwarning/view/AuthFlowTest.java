@@ -31,17 +31,17 @@ class AuthFlowTest {
     @TempDir Path projectDirectory;
 
     @Test
-    void authFlow_residentAndAdminForms_reachDashboard() throws Exception {
+    void authFlow_residentRegistrationLoginAndModules_reachDashboard() throws Exception {
         assumeFalse(GraphicsEnvironment.isHeadless(), "Swing requires a graphical environment.");
         authService service = new authService(new userRepository(projectDirectory.resolve("data/users.txt")));
-        char[] adminPassword = "fixture-officer".toCharArray();
-        service.createFirstAdmin("Officer Demo", "officer@example.com", adminPassword, adminPassword);
         authController controller = new authController(service);
 
         try {
             SwingUtilities.invokeAndWait(controller::showResidentLogin);
             applicationWindow = onEdt(AuthFlowTest::visibleFrame);
             assertEquals("Login", onEdt(() -> ((JFrame) visibleFrame()).getRootPane().getDefaultButton().getText()));
+            assertFalse(onEdt(() -> components(visibleFrame(), JButton.class).stream()
+                    .anyMatch(button -> button.getText().toLowerCase().contains("admin"))));
             onEdt(() -> click("Don't have an account yet? Sign up."));
             onEdt(() -> {
                 fill("Aisyah", "aisyah@example.com", "fixture-resident", "fixture-resident");
@@ -55,17 +55,6 @@ class AuthFlowTest {
                 return click("Register");
             });
             await(() -> hasLabel("This email address is already registered"));
-            onEdt(() -> click("Back to resident login"));
-
-            onEdt(() -> click("Admin login"));
-            assertTrue(onEdt(() -> hasLabel("Admin sign in")));
-            assertFalse(onEdt(() -> components(visibleFrame(), JButton.class).stream()
-                    .anyMatch(button -> button.getAccessibleContext().getAccessibleName().contains("Sign up"))));
-            onEdt(() -> {
-                fill("aisyah@example.com", "fixture-resident");
-                return click("Sign in as admin");
-            });
-            await(() -> hasLabel("this account does not have access"));
             onEdt(() -> click("Back to resident login"));
 
             onEdt(() -> {
@@ -129,12 +118,11 @@ class AuthFlowTest {
             await(() -> hasLabel("Welcome Back"));
 
             SwingUtilities.invokeAndWait(controller::showResidentLogin);
-            onEdt(() -> click("Admin login"));
             onEdt(() -> {
-                fill("officer@example.com", "fixture-officer");
-                return click("Sign in as admin");
+                fill("aisyah@example.com", "fixture-resident");
+                return click("Login");
             });
-            await(() -> ((JFrame) visibleFrame()).getContentPane() instanceof DashboardView && hasLabel("Officer Demo (ADMIN)"));
+            await(() -> ((JFrame) visibleFrame()).getContentPane() instanceof DashboardView && hasLabel("Aisyah (RESIDENT)"));
             onEdt(() -> click("Evacuation centers"));
             awaitFx("centreListContainer");
             onFx(() -> {
