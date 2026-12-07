@@ -10,6 +10,10 @@ Using Intellij IDEA
 1. Open the project in Intellij IDEA and wait for Maven dependencies to finish syncing.
 2. Locate and open Main.java under src/main/java.
 3. Right click Main.java and select Run 'Main.main()'.
+4. Login- Create a new Account first before logging into system
+5. Flood Water Levels- Automatically see the flood levels of different districts
+6. Evacuation Center- Choose a District and it will automatically show all evacuation centers along with occupancy amount
+7. Notification- Select a districts and insert value to receive danger notifications
 
 # Running Tests
 Option 1
